@@ -139,6 +139,21 @@
     .headline { font-size: 19px; }
     button { flex: 1 1 40%; }
   }
+
+  /* Muse message box + upload banner (added 2026-12-07 at the owner's request) */
+  .muse-banner { display: none; margin: 14px auto 0; max-width: 640px; background: #14532d; color: #eafff1; border: 1px solid #22c55e; border-radius: 12px; padding: 12px 14px; text-align: center; }
+  .muse-banner.show { display: block; }
+  .muse-banner .big { font-size: 22px; font-weight: 800; letter-spacing: .3px; }
+  .muse-banner .when { font-size: 13px; opacity: .85; margin-top: 2px; }
+  .muse-panel { margin: 16px auto 0; max-width: 640px; background: rgba(255,255,255,.04); border: 1px solid rgba(212,175,55,.45); border-radius: 12px; padding: 12px; text-align: left; }
+  .muse-panel .mp-title { font-weight: 700; font-size: 15px; margin-bottom: 8px; text-align: center; }
+  .muse-panel textarea { width: 100%; box-sizing: border-box; min-height: 64px; border-radius: 8px; border: 1px solid rgba(255,255,255,.25); background: rgba(0,0,0,.35); color: #fff; padding: 9px 10px; font-size: 15px; resize: vertical; }
+  .muse-panel .mp-row { display: flex; gap: 8px; margin-top: 9px; flex-wrap: wrap; }
+  .muse-panel button { flex: 1 1 45%; padding: 11px 10px; border-radius: 9px; border: 0; font-size: 15px; font-weight: 700; cursor: pointer; }
+  .muse-panel .mp-send { background: #d4af37; color: #1a1a1a; }
+  .muse-panel .mp-done { background: #22c55e; color: #06280f; }
+  .muse-panel .mp-done.armed { background: #f59e0b; color: #2a1500; }
+  .muse-panel .mp-note { font-size: 12px; opacity: .75; margin-top: 8px; text-align: center; }
 </style>
 </head>
 <body>
@@ -149,6 +164,17 @@
     <div class="tagline">Fresh Urdu posts, ready to download and post</div>
     <div class="progress" id="progress">0 of 25 posted</div>
   </header>
+  <div class="muse-banner" id="uploadBanner"><div class="big">Upload ho gye hai</div><div class="when" id="uploadBannerWhen"></div></div>
+  <section class="muse-panel" id="musePanel">
+    <div class="mp-title">Message for Muse</div>
+    <textarea id="museMsg" placeholder="Muse ko message likho..."></textarea>
+    <div class="mp-row">
+      <button type="button" class="mp-send" id="museSend">Send to Muse</button>
+      <button type="button" class="mp-done" id="museDone">Posting Complete</button>
+    </div>
+    <div class="mp-note">Send dabane par WhatsApp khule ga, wahan Muse wali chat par tap kar kay bhej dein. Posting Complete dabane say sub posts posted mark ho jayen gi aur uper Upload ho gye hai likha a jaye ga.</div>
+  </section>
+
   <hr class="gold-rule">
 
   <main id="list"></main>
@@ -501,6 +527,75 @@ function render() {
   }
   updateProgress();
 }
+
+
+/* ---------- Muse message box + upload banner ---------- */
+var BANNER_KEY = "urdu-posts-upload-banner-v1";
+function batchKey() {
+  if (!POSTS.length) return "empty";
+  return (POSTS[0].uploaded || "") + "|" + POSTS.length;
+}
+function pktNowText() {
+  try {
+    var parts = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Karachi", day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit", hour12: true }).formatToParts(new Date());
+    var m = {};
+    for (var i = 0; i < parts.length; i++) m[parts[i].type] = parts[i].value;
+    var hr = parseInt(m.hour, 10);
+    if (hr === 0) hr = 12;
+    return m.day + " " + m.month + " " + m.year + ", " + hr + ":" + m.minute + " " + String(m.dayPeriod || "").toLowerCase() + " PKT";
+  } catch (e) {
+    return "";
+  }
+}
+function showUploadBanner(when) {
+  var b = $("#uploadBanner");
+  if (!b) return;
+  $("#uploadBannerWhen").textContent = when ? ("Uploaded: " + when) : "";
+  b.classList.add("show");
+}
+function loadUploadBanner() {
+  try {
+    var raw = window.localStorage.getItem(BANNER_KEY);
+    if (!raw) return;
+    var s = JSON.parse(raw);
+    if (s && s.batch === batchKey() && s.when) showUploadBanner(s.when);
+  } catch (e) {}
+}
+function openWhatsAppToMuse(text) {
+  var url = "https://api.whatsapp.com/send?text=" + encodeURIComponent(text);
+  window.open(url, "_blank");
+}
+(function wireMusePanel() {
+  var sendBtn = $("#museSend"), doneBtn = $("#museDone"), ta = $("#museMsg");
+  if (!sendBtn || !doneBtn || !ta) return;
+  loadUploadBanner();
+  sendBtn.addEventListener("click", function () {
+    var t = (ta.value || "").trim();
+    if (!t) { toast("Pehle message likho."); return; }
+    openWhatsAppToMuse(t);
+  });
+  var armed = false, armTimer = null;
+  function disarm() { armed = false; doneBtn.classList.remove("armed"); doneBtn.textContent = "Posting Complete"; if (armTimer) clearTimeout(armTimer); }
+  doneBtn.addEventListener("click", function () {
+    if (!armed) {
+      armed = true;
+      doneBtn.classList.add("armed");
+      doneBtn.textContent = "Pakka? Phir dabao";
+      armTimer = setTimeout(disarm, 3500);
+      return;
+    }
+    disarm();
+    for (var i = 0; i < POSTS.length; i++) state.cleaned[stateKey(POSTS[i])] = true;
+    saveState();
+    var when = pktNowText();
+    try { window.localStorage.setItem(BANNER_KEY, JSON.stringify({ batch: batchKey(), when: when })); } catch (e) {}
+    showUploadBanner(when);
+    render();
+    toast("Sub posts posted mark ho gaye.");
+    openWhatsAppToMuse("Posting complete ho gye hai, new batch ready karna start kar do");
+  });
+})();
+
 
 render();
 </script>
