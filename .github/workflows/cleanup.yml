@@ -1,0 +1,17 @@
+name: cleanup
+on: push
+permissions:
+  contents: write
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          find . -maxdepth 1 -name '*.png' ! -name 'pers-528.png' ! -name 'pers-529.png' ! -name 'pers-530.png' ! -name 'pers-531.png' ! -name 'pers-532.png' ! -name 'pers-535.png' ! -name 'pers-536.png' ! -name 'pers-537.png' ! -name 'pers-538.png' ! -name 'pers-539.png' ! -name 'post-935.png' ! -name 'post-937.png' ! -name 'post-939.png' ! -name 'post-940.png' -delete
+          ls -1
+          git config user.name 'abubakerhamza'
+          git config user.email 'muhammad03338588066@gmail.com'
+          git add -A -- '*.png'
+          git commit -m 'Delete old posts, keep remaining 14'
+          git push
