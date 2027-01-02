@@ -6,32 +6,500 @@
 <title>Urdu Posts</title>
 <link rel="icon" href="data:,">
 <style>
-* { box-sizing: border-box; margin: 0; padding: 0; }
-body { background: #0A0A0A; color: #F7F3E9; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; padding: 28px 16px 0; min-height: 100vh; line-height: 1.45; text-align: center; }
-.wrap { max-width: 760px; margin: 0 auto; }
-header.site-head { padding: 10px 6px 22px; }
-h1 { font-family: Georgia, 'Times New Roman', serif; font-size: 42px; line-height: 1.1; }
-h1 .gold, footer .gold { color: #FFC93C; }
-.tagline { margin-top: 8px; font-size: 16.5px; color: #cfc8b8; }
-.progress { display: inline-block; margin-top: 16px; font-size: 15px; font-weight: 600; color: #FFC93C; background: #171410; border: 1px solid #C9A227; border-radius: 999px; padding: 8px 18px; }
-.empty { color: #bdb6a4; padding: 34px 16px; font-size: 16px; background: #101010; border: 1px dashed #2c2c2c; border-radius: 12px; margin-top: 14px; }
-footer.site-foot { margin-top: 30px; padding: 22px 10px 30px; border-top: 1px solid #2c2c2c; font-family: Georgia, 'Times New Roman', serif; font-size: 17px; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    background: #0A0A0A;
+    background-image: radial-gradient(ellipse 900px 480px at 50% -80px, rgba(201,162,39,0.14), rgba(10,10,10,0) 70%);
+    color: #F7F3E9;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    padding: 28px 16px 0;
+    min-height: 100vh;
+    line-height: 1.45;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; }
+
+  /* ---------- Header ---------- */
+  header.site-head { padding: 10px 6px 22px; text-align: center; }
+  h1 {
+    font-family: Georgia, 'Playfair Display', 'Times New Roman', serif;
+    font-size: 42px; line-height: 1.1; font-weight: bold;
+    color: #F7F3E9; letter-spacing: 0.5px;
+  }
+  h1 .gold { color: #FFC93C; }
+  .tagline { margin-top: 8px; font-size: 16.5px; color: #cfc8b8; letter-spacing: 0.3px; }
+  .progress {
+    display: inline-block; margin-top: 16px;
+    font-size: 15px; font-weight: 600; color: #FFC93C;
+    background: #171410; border: 1px solid #C9A227; border-radius: 999px;
+    padding: 8px 18px; letter-spacing: 0.3px;
+  }
+  .gold-rule { height: 2px; background: linear-gradient(90deg, rgba(201,162,39,0), #C9A227 18%, #FFC93C 50%, #C9A227 82%, rgba(201,162,39,0)); border: 0; margin: 2px 0 6px; }
+
+  .group-head { margin: 24px 2px 12px; }
+  .group-head h2 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 23px; color: #FFC93C; letter-spacing: 0.4px;
+  }
+  .group-head .gsub { color: #bdb6a4; font-size: 14.5px; margin-top: 3px; }
+
+  /* ---------- Cards ---------- */
+  .card {
+    background: linear-gradient(180deg, #171717, #101010);
+    border: 1px solid #2e2e2e; border-radius: 16px;
+    padding: 16px 18px 18px; margin-bottom: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.55);
+  }
+  .card-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .chip {
+    display: inline-block; background: linear-gradient(180deg, #FFC93C, #f0b41f); color: #0A0A0A;
+    font-weight: 700; font-size: 14px; border-radius: 7px; padding: 3px 10px; letter-spacing: 0.02em;
+  }
+  .time-badge {
+    display: inline-block; background: #171410; border: 1px solid #C9A227; color: #F7F3E9;
+    font-weight: 600; font-size: 13.5px; border-radius: 7px; padding: 3px 10px;
+  }
+  .copy-badge {
+    display: inline-block; background: #1f1f1f; border: 1px solid #2c2c2c;
+    color: #bdb6a4; font-weight: 600; font-size: 13.5px; border-radius: 7px; padding: 3px 10px;
+  }
+  .headline { font-size: 20px; line-height: 1.9; margin: 12px 0 4px; font-weight: 700; color: #F7F3E9; }
+  .person-name { font-family: Georgia, 'Times New Roman', serif; font-size: 17px; font-weight: 700; color: #FFC93C; letter-spacing: 0.4px; margin-top: 10px; }
+  .fb-line { font-size: 15.5px; line-height: 1.55; margin: 2px 0 8px; font-weight: 600; overflow-wrap: anywhere; }
+  .fb-line .fb-tags { color: #FFC93C; font-weight: 700; }
+  .source-line { font-size: 13.5px; color: #bdb6a4; margin: 0 0 4px; overflow-wrap: anywhere; }
+
+  details { margin-top: 10px; border-top: 1px solid #2c2c2c; padding-top: 8px; }
+  details summary {
+    cursor: pointer; font-weight: 700; font-size: 14.5px; min-height: 32px; color: #FFC93C;
+    display: flex; align-items: center; -webkit-tap-highlight-color: transparent;
+  }
+  details .detail-body { font-size: 14px; color: #F7F3E9; padding: 4px 0 6px; overflow-wrap: anywhere; }
+  details .detail-body p { margin: 0 0 8px; }
+  details .research-text { white-space: pre-wrap; line-height: 1.6; }
+  details a { color: #FFC93C; font-weight: 600; }
+
+  .caption {
+    display: none; margin-top: 14px;
+    font-size: 15.5px; line-height: 1.8; white-space: pre-wrap; overflow-wrap: anywhere;
+    background: #0b0b0b; border: 1px solid #2c2c2c; border-radius: 10px; padding: 14px 16px;
+  }
+  .caption.open { display: block; }
+
+  .btnrow { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+  button {
+    font-family: inherit; font-size: 16px; font-weight: 600;
+    min-height: 50px; padding: 12px 18px;
+    border-radius: 10px; border: 1px solid #C9A227;
+    background: #1f1f1f; color: #F7F3E9; cursor: pointer;
+    transition: transform 0.08s ease, opacity 0.15s ease, background 0.15s ease;
+    touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+  }
+  button:hover { background: #262626; }
+  button:active { opacity: 0.85; transform: scale(0.98); }
+  button.gold { background: linear-gradient(180deg, #FFC93C, #f0b41f); color: #0A0A0A; border-color: #FFC93C; }
+  button.gold:hover { background: linear-gradient(180deg, #ffd35c, #FFC93C); }
+  button.copied { background: #24512a; border-color: #4a8a4a; color: #F7F3E9; }
+  button.delete-btn { background: #7f1d1d; border-color: #c04545; color: #F7F3E9; }
+  button.delete-btn:hover { background: #991f1f; }
+  button.delete-btn.confirming { background: #991f1f; border-color: #ff6b5e; }
+
+  .empty {
+    text-align: center; color: #bdb6a4; padding: 34px 16px; font-size: 16px;
+    background: #101010; border: 1px dashed #2c2c2c; border-radius: 12px; margin-top: 14px;
+  }
+  .note { margin-top: 22px; color: #bdb6a4; font-size: 13.5px; text-align: center; line-height: 1.6; }
+
+  /* ---------- Footer ---------- */
+  footer.site-foot {
+    margin-top: 30px; padding: 22px 10px 30px;
+    border-top: 1px solid #2c2c2c; text-align: center;
+  }
+  footer.site-foot .credit {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 17px; color: #F7F3E9; letter-spacing: 0.4px;
+  }
+  footer.site-foot .credit .gold { color: #FFC93C; }
+
+  #toast {
+    position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%) translateY(20px);
+    background: #FFC93C; color: #0A0A0A; font-size: 15.5px; font-weight: bold;
+    padding: 12px 22px; border-radius: 24px; opacity: 0; pointer-events: none;
+    transition: all 0.25s ease; z-index: 99;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.6); max-width: 92vw; text-align: center;
+  }
+  #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* ---------- Mobile ---------- */
+  @media (max-width: 640px) {
+    body { padding: 20px 12px 0; }
+    h1 { font-size: 34px; }
+    .tagline { font-size: 15.5px; }
+    .card { padding: 14px 14px 16px; }
+    .headline { font-size: 19px; }
+    button { flex: 1 1 40%; }
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
-<header class="site-head">
-<h1>Urdu <span class="gold">Posts</span></h1>
-<div class="tagline">Fresh Urdu posts, ready to download and post</div>
-<div class="progress" id="progress">0 of 0 posted</div>
-</header>
-<main id="list"><div class="empty">No posts in this batch yet.</div></main>
-<footer class="site-foot">Powered by <span class="gold">Muhammad Abubaker Hamza</span></footer>
+
+  <header class="site-head">
+    <h1>Urdu <span class="gold">Posts</span></h1>
+    <div class="tagline">Fresh Urdu posts, ready to download and post</div>
+    <div class="progress" id="progress">0 of 25 posted</div>
+  </header>
+  <hr class="gold-rule">
+
+  <main id="list"></main>
+
+  <p class="note">Photos stay hidden here — tap Download Photo on a card to save that post's photo in its original quality. Copy counts and cleaned cards are saved in this phone's browser, so they are still there when you close and reopen this page.</p>
+
+  <footer class="site-foot">
+    <div class="credit">Powered by <span class="gold">Muhammad Abubaker Hamza</span></div>
+  </footer>
 </div>
+<div id="toast" role="status" aria-live="polite"></div>
+
 <script>
 "use strict";
-var POSTS = [];
-var PERS = [];
+var POSTS = [{"id": "U971", "uploaded": "2 Jan 2027, 02:29 PM PKT", "file": "post-971.png", "time": "Hourly batch 2 Jan 2027 2 pm PKT", "title": "خون کے کینسر کی ویکسین\nموت کا خطرہ 41 فیصد کم\nدرمیانی زندگی 24 ماہ رہی", "fb_title": "Blood Cancer Vaccine Cuts Death Risk", "hashtags": "", "text": "خون کے کینسر کی ویکسین\nموت کا خطرہ 41 فیصد کم\nدرمیانی زندگی 24 ماہ رہی\n\nخون کے کینسر کی ایک نئی ویکسین گیلن پیپی موٹ ایس نے ان مریضوں کے لیے امید کی نئی کرن پیدا کی ہے جن کی بیماری علاج کے بعد دوبارہ قابو میں تو آ گئی تھی مگر اس کے واپس آنے کا خوف ہر دن ان کے ساتھ رہتا تھا۔ یہ ویکسین عام حفاظتی ٹیکوں جیسی نہیں ہے جو بیماری سے پہلے لگائے جاتے ہیں بلکہ یہ علاج کے بعد جسم کے اپنے مدافعتی نظام کو تربیت دینے کے لیے بنائی گئی ہے تاکہ وہ چھپے ہوئے باقی ماندہ کینسر کے خلیوں کو پہچان کر ان کے خلاف لڑ سکے۔ اس ویکسین کا نشانہ ڈبلیو ٹی ون نامی پروٹین ہے جو اس قسم کے خون کے کینسر کے خلیوں میں زیادہ مقدار میں پایا جاتا ہے۔ ویکسین میں اس پروٹین کے چار حصے شامل ہیں جو جسم کے مددگار اور قاتل مدافعتی خلیوں دونوں کو متحرک کرنے کے لیے تیار کیے گئے ہیں۔\n\nیہ نتائج تیسرے مرحلے کے بڑے آزمائشی مطالعے ریگل سے سامنے آئے ہیں جس میں 126 بالغ مریض شامل تھے۔ یہ وہ مریض تھے جن کا خون کا کینسر دوسری یا اس کے بعد کی بار علاج سے قابو میں آیا تھا اور جو کسی وجہ سے اسٹیم سیل ٹرانسپلانٹ نہیں کروا سکتے تھے۔ ایسے مریضوں کے پاس عموما محدود راستے رہ جاتے ہیں کیونکہ بیماری کے دوبارہ لوٹنے کا خطرہ زیادہ ہوتا ہے اور ہر نیا علاج جسم پر بھاری بھی پڑ سکتا ہے۔ مطالعے میں مریضوں کو دو گروہوں میں تقسیم کیا گیا۔ ایک گروہ کو صرف یہ ویکسین بطور نگہداشت علاج دی گئی جبکہ دوسرے گروہ کو ڈاکٹر کی پسند کے مطابق بہترین دستیاب علاج یا نگرانی ملی۔\n\nنتائج میں ویکسین لینے والے مریضوں کی درمیانی زندگی 24 ماہ رہی جبکہ دوسرے گروہ میں یہ مدت 14.7 ماہ تھی۔ اس طرح دونوں کے درمیان 9.3 ماہ کا فرق سامنے آیا اور موت کے خطرے میں 41 فیصد کمی دیکھی گئی۔ یہ فرق اس لیے بھی اہم ہے کہ یہ صرف بیماری کے رک جانے یا رپورٹ کے بہتر ہونے کی بات نہیں بلکہ اصل زندگی کی مدت میں اضافے کی صورت میں سامنے آیا ہے۔ ویکسین عموما اچھی طرح برداشت کی گئی اور زیادہ تر مضر اثرات ہلکے یا درمیانے درجے کے تھے جن میں انجیکشن کی جگہ پر ردعمل سب سے عام تھا۔ کوئی نیا حفاظتی مسئلہ سامنے نہیں آیا مگر یہ ابتدائی مکمل نتائج ہیں اور تفصیلی اعداد و شمار ابھی سائنسی جریدے میں شائع ہونے باقی ہیں۔\n\nیہاں ایک بات بالکل صاف سمجھنا ضروری ہے کہ یہ ویکسین ابھی منظور شدہ علاج نہیں ہے اور پاکستان میں دستیاب بھی نہیں ہے۔ کمپنی امریکہ کے ادارے ایف ڈی اے سے ملاقات کی تیاری کر رہی ہے اور 2027 کی پہلی ششماہی میں منظوری کی درخواست جمع کرانے کا ارادہ رکھتی ہے مگر منظوری ملنا ابھی یقینی نہیں ہے۔ اس لیے اسے ہر خون کے کینسر کا علاج یا مکمل شفا سمجھنا درست نہیں ہوگا۔ یہ مخصوص مریضوں کے لیے آزمایا گیا ایک نیا راستہ ہے جن کی بیماری قابو میں آنے کے بعد بھی واپسی کا خطرہ موجود تھا۔\n\nاس کے باوجود یہ خبر اس لیے دل کو لگتی ہے کہ کینسر کے علاج میں اکثر اصل جنگ علاج ختم ہونے کے بعد شروع ہوتی ہے جب مریض ہر رپورٹ اور ہر معائنے کے ساتھ یہی سوچتا ہے کہ بیماری کہیں واپس نہ آ جائے۔ اگر مزید جانچ اور منظوری کے بعد یہ ویکسین واقعی دستیاب ہو جاتی ہے تو ایسے مریضوں کو جسم کے اپنے دفاع کو مضبوط کر کے زیادہ وقت اور زیادہ سکون مل سکتا ہے۔ فی الحال یہ امید مضبوط سائنسی اشارے پر کھڑی ہے مگر حتمی فیصلہ آئندہ تفصیلی نتائج اور ریگولیٹر کی جانچ کے بعد ہی ہوگا۔", "group": "Urdu Posts"}];
+var PERS = [{"id": "P592", "uploaded": "2 Jan 2027, 02:29 PM PKT", "file": "pers-592.png", "time": "Hourly batch 2 Jan 2027 2 pm PKT", "title": "کنیز واجد خان کراچی\n5 برس میں یتیم ہو گئیں\n7500 بچوں کی تعلیم سنبھالی", "fb_title": "Kaniz Wajid Khan Karachi Teacher Story", "hashtags": "", "text": "کنیز واجد خان کراچی\n5 برس میں یتیم ہو گئیں\n7500 بچوں کی تعلیم سنبھالی\n\nکراچی میں ایک ایسی بزرگ خاتون رہتی تھیں جن کی زندگی کا آغاز شاہی گھرانے سے ہوا، مگر ان کی اصل پہچان غریب بچوں کے اسکول سے بنی۔ کنیز واجد خان 24 جون 1920 کو کوٹوارہ میں پیدا ہوئیں۔ والد کا سایہ 3 برس کی عمر میں اٹھ گیا اور 5 برس کی عمر میں والدہ بھی دنیا سے چلی گئیں۔ یتیم بچی کو مسوری کے بورڈنگ اسکول بھیج دیا گیا، جہاں چھٹیوں میں بھی اکثر وہیں رہنا پڑتا تھا۔ تنہائی نے انہیں کم عمری میں خود پر بھروسا کرنا سکھا دیا۔\n\nپاکستان بننے کے بعد بیگم رعنا لیاقت علی خان نے انہیں خواتین کی فلاح کے کام میں شامل کیا اور 1949 میں وہ اپوا کی بانی ارکان میں شامل ہوئیں۔ 1952 میں ملیر میں دیہی ترقی کا منصوبہ شروع کیا، جہاں عورتوں کے لیے باغبانی، مرغبانی اور دستکاری اور بچوں کے لیے صحت و تعلیم کا انتظام ہوا۔ 1953 میں لیاری میں شہری منصوبہ شروع ہوا اور 6 ماہ میں ایسے 20 پروگرام بن گئے، جنہیں بعد میں نمونہ سمجھا گیا۔\n\n1964 میں سرکاری ملازمت میں آ کر انہوں نے یوٹیلیٹی اسٹورز، 20 کمیونٹی سینٹر اور 16 فنی تربیتی مراکز قائم کرنے میں کردار ادا کیا۔ 1969 میں انہیں تمغہ خدمت ملا، مگر ان کی اصل پہچان کوئی تمغہ نہیں تھی، وہ بچے تھے جن کے پاس فیس دینے کو پیسے نہیں تھے۔\n\n1980 میں وہ کراچی کے ناصرہ اسکولوں کے ٹرسٹ کی ذمہ دار بنیں۔ یہ کم فیس والے اسکول تھے، جہاں غریب اور متوسط گھرانوں کے بچے پڑھتے تھے۔ کنیز واجد خان نے اس نظام کو پھیلایا اور اس میں 7500 سے زائد بچے تعلیم پانے لگے۔ وہ خود چھوٹی سی گاڑی چلا کر زمین دیکھنے، چندہ جمع کرنے اور گرمیوں میں تعمیر کی نگرانی کرنے نکل جاتی تھیں۔ وہ اسکول کے کیمپس میں رہتی تھیں اور بچوں کے لیے صرف منتظم نہیں تھیں، ایک بڑی ماں جیسی تھیں۔\n\n1986 میں وہ اساتذہ کے تربیتی مرکز اور کراچی کے ایس او ایس چلڈرن ولیج کے قیام میں بھی شامل ہوئیں۔ اگست 2021 میں 101 برس کی عمر میں کراچی میں ان کا انتقال ہو گیا۔ 5 برس کی یتیم بچی نے اپنی پوری زندگی دوسرے بچوں کو بے سہارا ہونے سے بچانے میں گزار دی۔ یہی ان کی کہانی کا سب سے بڑا سبق ہے کہ دکھ انسان کو توڑ بھی سکتا ہے اور دوسروں کا سہارا بھی بنا سکتا ہے۔", "group": "Personality Posts", "ns": "pers", "name": "Kaniz Wajid Khan"}];
+POSTS = POSTS.concat(PERS);
+
+/* ---------- state ---------- */
+/* Copy counts, caption-shown state and cleaned (deleted) cards are saved
+   in this phone's browser memory (localStorage), so they survive closing
+   and reopening this page in the same browser. Delete is permanent: a deleted card is removed
+   completely and never shown again in this browser. Deleting never
+   touches the photo files on the site. */
+var LS_KEY = "urdu-posts-site-v2";
+var state = { copies: {}, shown: {}, cleaned: {} };
+function loadState() {
+  try {
+    var raw = window.localStorage.getItem(LS_KEY);
+    if (!raw) return;
+    var s = JSON.parse(raw);
+    if (!s || typeof s !== "object") return;
+    if (s.copies && typeof s.copies === "object") {
+      for (var k in s.copies) {
+        var n = parseInt(s.copies[k], 10);
+        if (isFinite(n) && n > 0) state.copies[k] = n;
+      }
+    }
+    if (s.shown && typeof s.shown === "object") {
+      for (var a in s.shown) if (s.shown[a]) state.shown[a] = true;
+    }
+    if (s.cleaned && typeof s.cleaned === "object") {
+      for (var b in s.cleaned) if (s.cleaned[b]) state.cleaned[b] = true;
+    }
+  } catch (e) { /* storage unavailable — state stays in-session */ }
+}
+function saveState() {
+  try { window.localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) {}
+}
+loadState();
+function stateKey(post) { return post.ns ? post.ns + ":" + post.id : post.id; }
+
+/* ---------- helpers ---------- */
+var $ = function (sel) { return document.querySelector(sel); };
+var toastTimer = null;
+function toast(msg) {
+  var t = $("#toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { t.classList.remove("show"); }, 2200);
+}
+function el(tag, cls, text) {
+  var n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text !== undefined) n.textContent = text;
+  return n;
+}
+function copyText(text, onOk) {
+  function fallback() {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    if (ok) { onOk(); } else { toast("Copy failed — long-press the text to copy it."); }
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(onOk, fallback);
+  } else {
+    fallback();
+  }
+}
+function downloadPhoto(post) {
+  function viaAnchor() {
+    var a = document.createElement("a");
+    a.href = post.file;
+    a.download = post.file;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    toast(post.id + " — download started.");
+  }
+  if (window.fetch) {
+    fetch(post.file).then(function (res) {
+      if (!res.ok) throw new Error("fetch failed");
+      return res.blob();
+    }).then(function (blob) {
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = post.file;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+      toast(post.id + " — download started.");
+    }).catch(viaAnchor);
+  } else {
+    viaAnchor();
+  }
+}
+function copyCountText(n) {
+  return "Copied " + n + (n === 1 ? " time" : " times");
+}
+function fbLineText(post) {
+  if (!post.fb_title) return "";
+  return post.fb_title + (post.hashtags ? " " + post.hashtags : "");
+}
+
+/* ---------- progress ---------- */
+function updateProgress() {
+  var total = POSTS.length, done = 0;
+  for (var i = 0; i < total; i++) if (state.cleaned[stateKey(POSTS[i])]) done++;
+  $("#progress").textContent = done + " of " + total + " posted";
+}
+
+/* ---------- cards ---------- */
+function makeCopyTitleBtn(post) {
+  var b = el("button", null, "Copy Title");
+  b.type = "button";
+  b.setAttribute("aria-label", "Copy title and hashtags for " + post.id);
+  b.addEventListener("click", function () {
+    var line = fbLineText(post);
+    if (!line) { toast("No title for this post yet."); return; }
+    copyText(line, function () {
+      b.textContent = "Title Copied";
+      b.classList.add("copied");
+      setTimeout(function () { b.textContent = "Copy Title"; b.classList.remove("copied"); }, 1600);
+      toast(post.id + " — title and hashtags copied.");
+    });
+  });
+  return b;
+}
+
+function buildCard(post) {
+  var key = stateKey(post);
+  var isCleaned = !!state.cleaned[key];
+  var card = el("article", "card");
+  card.setAttribute("data-id", post.id);
+
+  var top = el("div", "card-top");
+  top.appendChild(el("span", "chip", post.id));
+  if (post.time) top.appendChild(el("span", "time-badge", post.time));
+  if (post.uploaded) top.appendChild(el("span", "time-badge", "Uploaded: " + post.uploaded));
+  var copyBadge = null;
+  if (!isCleaned) {
+    copyBadge = el("span", "copy-badge", copyCountText(state.copies[key] || 0));
+    top.appendChild(copyBadge);
+  }
+  card.appendChild(top);
+
+  if (post.name) card.appendChild(el("div", "person-name", post.name));
+
+  if (post.title) {
+    var h = el("h3", "headline", post.title);
+    h.setAttribute("dir", "rtl");
+    h.setAttribute("lang", "ur");
+    card.appendChild(h);
+  }
+
+  if (post.fb_title) {
+    var fb = el("p", "fb-line");
+    fb.setAttribute("dir", "ltr");
+    fb.setAttribute("lang", "en");
+    fb.appendChild(document.createTextNode(post.fb_title));
+    if (post.hashtags) {
+      fb.appendChild(document.createTextNode(" "));
+      fb.appendChild(el("span", "fb-tags", post.hashtags));
+    }
+    card.appendChild(fb);
+  }
+
+  if (!isCleaned && post.source_name) {
+    var src = "Source: " + post.source_name;
+    if (post.source_date) src += " · " + post.source_date;
+    card.appendChild(el("p", "source-line", src));
+  }
+
+  if (!isCleaned && (post.availability || post.source_url)) {
+    var d1 = el("details");
+    d1.appendChild(el("summary", null, "Source details"));
+    var b1 = el("div", "detail-body");
+    if (post.availability) b1.appendChild(el("p", null, "Availability: " + post.availability));
+    if (post.source_url) {
+      var link = el("a", null, post.source_url);
+      link.href = post.source_url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      b1.appendChild(link);
+    }
+    d1.appendChild(b1);
+    card.appendChild(d1);
+  }
+
+  if (post.research) {
+    var d2 = el("details");
+    d2.appendChild(el("summary", null, "Research"));
+    var b2 = el("div", "detail-body");
+    b2.appendChild(el("div", "research-text", post.research));
+    d2.appendChild(b2);
+    card.appendChild(d2);
+  }
+
+  if (isCleaned) {
+    if (post.fb_title) {
+      var cleanRow = el("div", "btnrow");
+      cleanRow.appendChild(makeCopyTitleBtn(post));
+      card.appendChild(cleanRow);
+    }
+    return card;
+  }
+
+  var captionBody = null;
+  if (post.text) {
+    captionBody = el("div", "caption", post.text);
+    captionBody.setAttribute("dir", "auto");
+    captionBody.setAttribute("lang", "ur");
+    captionBody.id = "caption-" + (post.ns ? "pers-" : "") + post.id;
+    if (state.shown[key]) captionBody.classList.add("open");
+  }
+
+  var row = el("div", "btnrow");
+
+  var dlBtn = el("button", "gold", "Download Photo");
+  dlBtn.type = "button";
+  dlBtn.setAttribute("aria-label", "Download photo for " + post.id);
+  dlBtn.addEventListener("click", function () { downloadPhoto(post); });
+  row.appendChild(dlBtn);
+
+  var copyBtn = el("button", null, (state.copies[key] || 0) > 0 ? "Caption Copied" : "Copy Caption");
+  copyBtn.type = "button";
+  if ((state.copies[key] || 0) > 0) copyBtn.classList.add("copied");
+  copyBtn.setAttribute("aria-label", "Copy caption for " + post.id);
+  copyBtn.addEventListener("click", function () {
+    copyText(post.text || post.title || "", function () {
+      state.copies[key] = (state.copies[key] || 0) + 1;
+      saveState();
+      copyBtn.textContent = "Caption Copied";
+      copyBtn.classList.add("copied");
+      if (copyBadge) copyBadge.textContent = copyCountText(state.copies[key]);
+      toast(post.id + " — caption copied. " + copyCountText(state.copies[key]) + ".");
+    });
+  });
+  row.appendChild(copyBtn);
+
+  if (post.fb_title) row.appendChild(makeCopyTitleBtn(post));
+
+  if (captionBody) {
+    var showBtn = el("button", null, state.shown[key] ? "Hide Caption" : "Show Caption");
+    showBtn.type = "button";
+    showBtn.setAttribute("aria-expanded", state.shown[key] ? "true" : "false");
+    showBtn.setAttribute("aria-controls", captionBody.id);
+    showBtn.setAttribute("aria-label", "Show full caption for " + post.id);
+    showBtn.addEventListener("click", function () {
+      var open = captionBody.classList.toggle("open");
+      if (open) { state.shown[key] = true; } else { delete state.shown[key]; }
+      saveState();
+      showBtn.textContent = open ? "Hide Caption" : "Show Caption";
+      showBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      showBtn.setAttribute("aria-label", (open ? "Hide" : "Show") + " full caption for " + post.id);
+    });
+    row.appendChild(showBtn);
+  }
+
+  var deleteBtn = el("button", "delete-btn", "Delete");
+  deleteBtn.type = "button";
+  deleteBtn.setAttribute("aria-label", "Delete " + post.id);
+  var cancelDeleteBtn = el("button", null, "Cancel");
+  cancelDeleteBtn.type = "button";
+  cancelDeleteBtn.style.display = "none";
+  function disarmDelete() {
+    deleteBtn.textContent = "Delete";
+    deleteBtn.classList.remove("confirming");
+    deleteBtn.setAttribute("aria-pressed", "false");
+    cancelDeleteBtn.style.display = "none";
+  }
+  deleteBtn.addEventListener("click", function () {
+    if (!deleteBtn.classList.contains("confirming")) {
+      var armed = document.querySelectorAll(".delete-btn.confirming");
+      for (var a = 0; a < armed.length; a++) {
+        var other = armed[a];
+        other.textContent = "Delete";
+        other.classList.remove("confirming");
+        other.setAttribute("aria-pressed", "false");
+        var sib = other.nextElementSibling;
+        if (sib && sib.textContent === "Cancel") sib.style.display = "none";
+      }
+      deleteBtn.textContent = "Confirm delete";
+      deleteBtn.classList.add("confirming");
+      deleteBtn.setAttribute("aria-pressed", "true");
+      cancelDeleteBtn.style.display = "";
+      return;
+    }
+    state.cleaned[key] = true;
+    delete state.shown[key];
+    saveState();
+    if (card.parentNode) card.parentNode.removeChild(card);
+    updateProgress();
+    toast(post.id + " — deleted permanently.");
+  });
+  cancelDeleteBtn.addEventListener("click", disarmDelete);
+  row.appendChild(deleteBtn);
+  row.appendChild(cancelDeleteBtn);
+
+  card.appendChild(row);
+  if (captionBody) card.appendChild(captionBody);
+  return card;
+}
+
+function render() {
+  var listEl = $("#list");
+  listEl.innerHTML = "";
+  if (!POSTS.length) {
+    listEl.appendChild(el("div", "empty", "No posts in this batch yet."));
+    return;
+  }
+  var groups = [], gmap = {}, i, post;
+  for (i = 0; i < POSTS.length; i++) {
+    post = POSTS[i];
+    if (state.cleaned[stateKey(post)]) continue;
+    if (!gmap[post.group]) { gmap[post.group] = []; groups.push(post.group); }
+    gmap[post.group].push(post);
+  }
+  for (var g = 0; g < groups.length; g++) {
+    var gitems = gmap[groups[g]];
+    var head = el("div", "group-head");
+    head.appendChild(el("h2", null, groups[g]));
+    head.appendChild(el("div", "gsub", gitems.length + " posts · images hidden — Download Photo on each card"));
+    listEl.appendChild(head);
+    for (i = 0; i < gitems.length; i++) listEl.appendChild(buildCard(gitems[i]));
+  }
+  updateProgress();
+}
+
+render();
 </script>
 </body>
 </html>
